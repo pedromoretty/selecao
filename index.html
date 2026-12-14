@@ -98,8 +98,9 @@ textarea.campo{min-height:112px;resize:vertical}
 .bandeira.a{background:var(--yellow);color:var(--ink)}
 .bandeira small{display:block;font:600 11px/1.1 "IBM Plex Sans",sans-serif;margin-top:3px}
 .res h2{color:var(--navy);font-size:clamp(28px,7vw,38px)}
-.res.show .bandeira{animation:bate .45s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes bate{0%{transform:rotate(-8deg) scale(2.2);opacity:0}70%{opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.emoji{flex:none;font-size:64px;line-height:1}
+.res.show .emoji{animation:bate .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes bate{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
 .recibo{border:1px solid var(--ink);border-radius:10px;overflow:hidden;margin:20px 0;font-size:14.5px}
 .recibo div{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-top:1px solid var(--line)}
 .recibo div:first-child{border-top:0}
@@ -109,7 +110,7 @@ textarea.campo{min-height:112px;resize:vertical}
 .rodape{max-width:600px;margin:30px auto 0;color:#C9D3DC;font-size:13.5px}
 .rodape p{margin:0 0 10px}.rodape a{color:#fff}
 details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:#fff;padding:4px 0}
-@media (prefers-reduced-motion:reduce){.etapas .gira{animation:none}.anel .pg{transition:none}.res.show .bandeira,.pergunta.entra{animation:none}.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.etapas .gira{animation:none}.anel .pg{transition:none}.res.show .emoji,.pergunta.entra{animation:none}.bar i{transition:none}}
 @media (min-width:640px){body{padding-top:40px}.corpo{padding:34px 36px 40px}.topo{padding:14px 36px}}
 </style>
 </head>
@@ -158,7 +159,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:#fff;paddin
 const CONFIG = {
   endpoint: "https://api.web3forms.com/submit",          // Web3Forms: https://api.web3forms.com/submit | Formspree: https://formspree.io/f/SEU_ID
   accessKey: "7f226c16-5c22-41bd-b258-319a0d323004",         // só Web3Forms
-  whatsappLink: "https://wa.me/5541997804122",      // ex.: https://wa.me/55DDDNUMERO
+  whatsappLink: "",      // ex.: https://wa.me/55DDDNUMERO
   videoUrl: "",          // opcional, embed (YouTube: https://www.youtube-nocookie.com/embed/ID)
   vagas: "",             // ex.: "Vagas deste mês: 5". Deixe vazio se não for verdade
   nome: "Pedro",
@@ -201,8 +202,7 @@ const Q=[
  {k:"horas",t:"radio",q:"Quantas horas por semana você pretende dedicar ao seu negócio?",o:[["menos_6","Menos de 6 horas"],["6_10","De 6 a 10 horas"],["10_15","De 10 a 15 horas"],["mais_15","Mais de 15 horas"]]},
  {k:"tentou",t:"area",q:"O que você já tentou para ter uma renda extra, e o que aconteceu?",h:"Opcional. Se preferir, pule.",opc:true},
  {k:"investimento",t:"radio",q:"Qual valor você tem disponível hoje para investir?",nota:["Caso você seja aprovado(a) neste processo, ao final será necessário um investimento. Estamos falando de negócios.","Responda pensando na sua capacidade de investimento no momento."],
-  o:[["5_10mil","Entre R$ 5 e 10 mil"],["3_5mil","Entre R$ 3 e 5 mil"],["1_2mil","Entre R$ 1 e 2 mil"],["sem_valor","Ainda não tenho esse valor"],["nao_quero","Não quero investir"]]},
- {k:"consentimento",t:"consent",q:"Última etapa.",txt:"Autorizo o uso dos meus dados para este processo seletivo, incluindo contato por WhatsApp, e-mail e telefone."}
+  o:[["5_10mil","Entre R$ 5 e 10 mil"],["3_5mil","Entre R$ 3 e 5 mil"],["1_2mil","Entre R$ 1 e 2 mil"],["sem_valor","Ainda não tenho esse valor"],["nao_quero","Não quero investir"]]}
 ];
 const A={}; let i=0,enviando=false;
 const org=(new URLSearchParams(location.search).get("origem")||"").toLowerCase();
@@ -219,9 +219,7 @@ function render(){
   const val=A[q.k]??"";
   if(q.t==="radio"){
     h+='<div class="opts" role="radiogroup" aria-labelledby="qt">'+q.o.map(([v,l])=>'<button type="button" class="opt" role="radio" aria-checked="'+(val===v)+'" data-v="'+v+'"><span class="dot"></span>'+esc(l)+'</button>').join("")+'</div><p class="erro" id="er" role="alert"></p>';
-  }else if(q.t==="consent"){
-    h+='<label class="cons" id="cons"><input type="checkbox" id="ck"'+(A.consentimento?" checked":"")+'><span>'+esc(q.txt)+'</span></label><p class="erro" id="er" role="alert"></p>'+
-       '<div class="erro-envio" id="erroEnvio" role="alert" hidden></div><div class="acao"><button type="button" class="pri" id="ok">Enviar minha ficha</button></div>';
+    if(i===Q.length-1)h+='<div class="erro-envio" id="erroEnvio" role="alert" hidden></div><div class="acao"><button type="button" class="pri" id="ok">Enviar minha ficha</button><p class="ajuda" style="margin:12px 0 0;text-align:center">Ao enviar, você concorda que eu use suas respostas para falar com você sobre este processo. Veja "Como uso seus dados" no fim da página.</p></div>';
   }else{
     const a=q.t==="area"?'<textarea class="campo" id="in" rows="3">'+esc(val)+'</textarea>':
       (q.t==="num"?'<div class="pre"><b>R$</b><input class="campo" id="in" type="text" inputmode="numeric" placeholder="'+q.ph+'" value="'+esc(val)+'" style="margin:0"></div>':
@@ -235,16 +233,15 @@ function render(){
     inp.addEventListener("input",()=>{inp.classList.remove("err");$("#er").textContent=""});
     inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&q.t!=="area"){e.preventDefault();avancar()}});
     inp.focus({preventScroll:true})}else qt.focus({preventScroll:true});
-  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[q.k]=b.dataset.v;box.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===b));setTimeout(proxima,220)});
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{A[q.k]=b.dataset.v;$("#er").textContent="";box.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===b));if(i<Q.length-1)setTimeout(proxima,220)});
   const ok=$("#ok");if(ok)ok.onclick=avancar;
   const pu=$("#pula");if(pu)pu.onclick=()=>{A[q.k]="";proxima()};
-  if(q.t==="consent")$("#ck").onchange=()=>$("#cons").classList.remove("err");
   $("#quiz").scrollIntoView({block:"start",behavior:"smooth"});
 }
 function proxima(){ if(i<Q.length-1){i++;render()} }
 function avancar(){
   const q=Q[i];
-  if(q.t==="consent"){ if(!$("#ck").checked){$("#cons").classList.add("err");$("#er").textContent="Marque a caixa para enviar a ficha.";return} A.consentimento="sim";return enviar()}
+  if(q.t==="radio"){ if(!A[q.k]){$("#er").textContent="Escolha uma opção para enviar a ficha.";return} return enviar()}
   const inp=$("#in");let v=inp.value;
   if(q.ok&&!q.ok(v)){inp.classList.add("err");$("#er").textContent=q.err;inp.focus();return}
   A[q.k]=v.trim();proxima();
@@ -307,10 +304,10 @@ function resultado(d,agora){
   const video=CONFIG.videoUrl&&ok?'<p><strong>Enquanto isso, assista a este vídeo de 1 a 2 minutos.</strong></p><div class="video"><iframe src="'+esc(CONFIG.videoUrl)+'" title="Vídeo de apresentação" allowfullscreen loading="lazy"></iframe></div>':"";
   const wa=CONFIG.whatsappLink?'<p><a class="btn sec" href="'+esc(CONFIG.whatsappLink)+'">Falar no WhatsApp</a></p>':"";
   R.innerHTML=
-   '<div class="selo"><div class="bandeira '+(ok?"v":"a")+'" aria-hidden="true"><span>'+(ok?"Bandeira<br>verde":"Bandeira<br>amarela")+'<small>'+(ok?"Avança":"Por ora, não")+'</small></span></div><h2 id="rt" tabindex="-1">'+(ok?"Ficha enviada, "+pn+".":esc(M[0]))+'</h2></div>'+
+   '<div class="selo"><div class="emoji" aria-hidden="true">'+(ok?"🎉":"🌱")+'</div><h2 id="rt" tabindex="-1">'+(ok?"Ficha enviada, "+pn+".":esc(M[0]))+'</h2></div>'+
    (ok?'<p class="lead">Fase 1 concluída. Vou te chamar no WhatsApp nos próximos dias para a Fase 2, uma conversa curta. Salve meu contato para reconhecer a mensagem.</p><ol class="fases">'+fases(2)+'</ol>'+video+wa
       :'<p class="lead">'+esc(M[1])+'</p>')+
-   '<dl class="recibo"><div><dt>Ficha de</dt><dd>'+esc(A.nome)+'</dd></div><div><dt>Recebida em</dt><dd>'+dt+'</dd></div><div><dt>Situação</dt><dd>'+(ok?"Segue para a Fase 2":"Fora do processo, por ora")+'</dd></div></dl>';
+   '';
   $("#quiz").hidden=true;R.hidden=false;R.classList.add("show");
   $("#rt").focus({preventScroll:true});window.scrollTo({top:0,behavior:"smooth"});
 }
