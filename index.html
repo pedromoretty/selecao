@@ -150,9 +150,9 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:#fff;paddin
 
 <footer class="rodape">
   <p>Site de divulgação independente, mantido por <span data-cfg="nome">Pedro</span>, licenciado independente. Esta página é um processo seletivo de parceiros.</p>
-  <p>Nenhum resultado financeiro é garantido. Ganhos dependem do seu esforço, da sua carteira de clientes e da renovação anual da licença.</p>
+  <p>Nenhum resultado financeiro é garantido. Ganhos dependem do seu esforço.</p>
   <details><summary>Como uso seus dados</summary>
-    <p>Uso nome, e-mail, telefone, cidade e suas respostas só para avaliar sua ficha e falar com você sobre este processo. Não vendo nem repasso seus dados. A ficha passa por um serviço de formulários e é guardada no meu sistema de gestão. Para pedir acesso, correção ou exclusão, escreva para <span data-cfg="emailp">pedromoretty@gmail.com</span>.</p></details>
+    <p>Uso nome, e-mail, telefone, cidade, suas respostas e o link pelo qual você chegou só para avaliar sua ficha e falar com você sobre este processo. Não vendo nem repasso seus dados. A ficha passa por um serviço de formulários e é guardada no meu sistema de gestão. Para pedir acesso, correção ou exclusão, escreva para <span data-cfg="emailp">pedromoretty@gmail.com</span>.</p></details>
 </footer>
 
 <script>
@@ -193,25 +193,40 @@ $("#fasesIntro").innerHTML=fases(1);
 const maskTel=v=>{let d=v.replace(/\D/g,"").slice(0,11),o="";const c=d.length>10?7:6;
   if(d.length>0)o="("+d.slice(0,2);if(d.length>=3)o+=") "+d.slice(2,c);if(d.length>c)o+="-"+d.slice(c);return o};
 const Q=[
- {k:"nome",t:"text",q:"Qual é o seu nome completo?",ac:"name",ok:v=>v.trim().split(/\s+/).filter(x=>x.length>1).length>=2,err:"Escreva seu nome e sobrenome."},
- {k:"telefone",t:"tel",q:"Qual é o seu WhatsApp?",h:"Com DDD. É por aqui que vou te chamar.",ac:"tel-national",ph:"(34) 99999-9999",mask:maskTel,ok:v=>{const d=v.replace(/\D/g,"");return d.length===10||d.length===11},err:"Informe DDD e número, com 10 ou 11 dígitos."},
- {k:"email",t:"email",q:"Qual é o seu melhor e-mail?",ac:"email",ph:"nome@provedor.com.br",ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),err:"Confira o e-mail. Exemplo: nome@provedor.com.br"},
- {k:"cidade",t:"text",q:"Em que cidade você mora?",ac:"address-level2",ph:"Uberlândia, MG",ok:v=>v.trim().length>=2,err:"Informe sua cidade."},
- {k:"ocupacao",t:"text",q:"O que você faz hoje?",h:"Trabalho, estudo ou negócio, em poucas palavras.",ph:"Ex.: auxiliar administrativo, autônomo, estudante",ok:v=>v.trim().length>=2,err:"Conte em poucas palavras o que você faz hoje."},
- {k:"origem",t:"radio",q:"Como você me conheceu?",o:[["instagram","Instagram"],["youtube","YouTube"],["indicacao","Indicação de alguém"],["outro","Outro"]]},
  {k:"motivo",t:"area",q:"Qual é o seu principal motivo para buscar uma segunda fonte de renda?",ok:v=>v.trim().length>=5,err:"Conte o seu motivo em uma frase, pelo menos."},
  {k:"valor_mensal",t:"num",q:"Qual valor mensal você gostaria de estar recebendo em 1 ano para valer a pena empreender?",ph:"3000",ok:v=>+v>0,err:"Digite só números. Exemplo: 3000"},
  {k:"horas",t:"radio",q:"Quantas horas por semana você pretende dedicar ao seu negócio?",o:[["menos_6","Menos de 6 horas"],["6_10","De 6 a 10 horas"],["10_15","De 10 a 15 horas"],["mais_15","Mais de 15 horas"]]},
+ {k:"quando",t:"radio",q:"Quando você quer começar?",o:[["agora","Agora, assim que possível"],["30_dias","Nos próximos 30 dias"],["pesquisando","Ainda estou só pesquisando"]]},
+ {k:"investimento",t:"radio",q:"Quanto você tem disponível hoje para investir no seu próprio negócio?",nota:["Caso você seja aprovado(a) neste processo, ao final será necessário um investimento. Estamos falando de negócios.","Considere só o dinheiro que sobra: sem cartão no limite, empréstimo ou o dinheiro das contas do mês."],
+  o:[["mais_5mil","Acima de R$ 5 mil"],["2_5mil","Entre R$ 2 e 5 mil"],["ate_2mil","Até R$ 2 mil"],["vou_organizar","Ainda não tenho, mas me organizo se fizer sentido"],["nao_quero","Não quero investir"]]},
  {k:"tentou",t:"area",q:"O que você já tentou para ter uma renda extra, e o que aconteceu?",h:"Opcional. Se preferir, pule.",opc:true},
- {k:"investimento",t:"radio",q:"Qual valor você tem disponível hoje para investir?",nota:["Caso você seja aprovado(a) neste processo, ao final será necessário um investimento. Estamos falando de negócios.","Responda pensando na sua capacidade de investimento no momento."],
-  o:[["5_10mil","Entre R$ 5 e 10 mil"],["3_5mil","Entre R$ 3 e 5 mil"],["1_2mil","Entre R$ 1 e 2 mil"],["sem_valor","Ainda não tenho esse valor"],["nao_quero","Não quero investir"]]}
+ {k:"ocupacao",t:"text",q:"O que você faz hoje?",h:"Trabalho, estudo ou negócio, em poucas palavras.",ph:"Ex.: auxiliar administrativo, autônomo, estudante",ok:v=>v.trim().length>=2,err:"Conte em poucas palavras o que você faz hoje."},
+ {k:"nome",t:"text",q:"Para eu te chamar: qual é o seu nome completo?",ac:"name",ok:v=>v.trim().split(/\s+/).filter(x=>x.length>1).length>=2,err:"Escreva seu nome e sobrenome."},
+ {k:"telefone",t:"tel",q:"Qual é o seu WhatsApp?",h:"Com DDD. É por aqui que vou te chamar.",ac:"tel-national",ph:"(41) 99999-9999",mask:maskTel,ok:v=>{const d=v.replace(/\D/g,"");return d.length===10||d.length===11},err:"Informe DDD e número, com 10 ou 11 dígitos."},
+ {k:"email",t:"email",q:"Qual é o seu melhor e-mail?",ac:"email",ph:"nome@provedor.com.br",ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),err:"Confira o e-mail. Exemplo: nome@provedor.com.br"},
+ {k:"cidade",t:"text",q:"Em que cidade você mora?",ac:"address-level2",ph:"Curitiba, PR",ok:v=>v.trim().length>=2,err:"Informe sua cidade."}
 ];
 const A={}; let i=0,enviando=false;
-const org=(new URLSearchParams(location.search).get("origem")||"").toLowerCase();
-if(["instagram","youtube","indicacao","outro"].includes(org))A.origem=org;
+/* rastreio pelo link: ?origem=bio, ?origem=stories, ?origem=whatsapp, ?ref=nome-do-parceiro (sem pergunta na ficha) */
+const P=new URLSearchParams(location.search);
+const limpa=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9_-]/g,"").slice(0,40);
+let refHost="";try{refHost=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+A.origem=limpa(P.get("origem")||P.get("utm_source"));
+A.ref=limpa(P.get("ref"));
+A.campanha=limpa(P.get("utm_campaign"));
+A.referrer=refHost;
+if(!A.origem){
+  if(A.ref)A.origem="indicacao";
+  else if(/instagram/.test(refHost))A.origem="instagram";
+  else if(/facebook|fb\.com/.test(refHost))A.origem="facebook";
+  else if(/youtube/.test(refHost))A.origem="youtube";
+  else if(/whatsapp/.test(refHost))A.origem="whatsapp";
+  else if(refHost&&refHost!==location.hostname)A.origem="site_"+limpa(refHost.replace(/\./g,"_"));
+  else A.origem="direto";
+}
 
 function render(){
-  const q=Q[i],box=$("#q");
+  const q=Q[i],box=$("#q"),ultima=i===Q.length-1;
   $("#barra").style.width=((i)/Q.length*100)+"%";
   $("#cnt").textContent="Pergunta "+(i+1)+" de "+Q.length;
   $("#voltar").hidden=i===0;
@@ -221,12 +236,12 @@ function render(){
   const val=A[q.k]??"";
   if(q.t==="radio"){
     h+='<div class="opts" role="radiogroup" aria-labelledby="qt">'+q.o.map(([v,l])=>'<button type="button" class="opt" role="radio" aria-checked="'+(val===v)+'" data-v="'+v+'"><span class="dot"></span>'+esc(l)+'</button>').join("")+'</div><p class="erro" id="er" role="alert"></p>';
-    if(i===Q.length-1)h+='<div class="erro-envio" id="erroEnvio" role="alert" hidden></div><div class="acao"><button type="button" class="pri" id="ok">Enviar minha ficha</button><p class="ajuda" style="margin:12px 0 0;text-align:center">Ao enviar, você concorda que eu use suas respostas para falar com você sobre este processo. Veja "Como uso seus dados" no fim da página.</p></div>';
+    if(ultima)h+='<div class="erro-envio" id="erroEnvio" role="alert" hidden></div><div class="acao"><button type="button" class="pri" id="ok">Enviar minha ficha</button><p class="ajuda" style="margin:12px 0 0;text-align:center">Ao enviar, você concorda que eu use suas respostas para falar com você sobre este processo. Veja "Como uso seus dados" no fim da página.</p></div>';
   }else{
     const a=q.t==="area"?'<textarea class="campo" id="in" rows="3">'+esc(val)+'</textarea>':
       (q.t==="num"?'<div class="pre"><b>R$</b><input class="campo" id="in" type="text" inputmode="numeric" placeholder="'+q.ph+'" value="'+esc(val)+'" style="margin:0"></div>':
       '<input class="campo" id="in" type="'+q.t+'"'+(q.t==="tel"?' inputmode="tel"':q.t==="email"?' inputmode="email"':'')+(q.ac?' autocomplete="'+q.ac+'"':'')+(q.ph?' placeholder="'+esc(q.ph)+'"':'')+' value="'+esc(val)+'">');
-    h+=a+'<p class="erro" id="er" role="alert"></p><div class="acao"><button type="button" class="pri" id="ok">Continuar</button>'+(q.opc?'<p style="text-align:center;margin:6px 0 0"><button type="button" class="link" id="pula">Pular esta pergunta</button></p>':'')+'</div>';
+    h+=a+'<p class="erro" id="er" role="alert"></p>'+(ultima?'<div class="erro-envio" id="erroEnvio" role="alert" hidden></div>':'')+'<div class="acao"><button type="button" class="pri" id="ok">'+(ultima?'Enviar minha ficha':'Continuar')+'</button>'+(q.opc?'<p style="text-align:center;margin:6px 0 0"><button type="button" class="link" id="pula">Pular esta pergunta</button></p>':'')+(ultima?'<p class="ajuda" style="margin:12px 0 0;text-align:center">Ao enviar, você concorda que eu use suas respostas para falar com você sobre este processo. Veja "Como uso seus dados" no fim da página.</p>':'')+'</div>';
   }
   box.innerHTML=h+'</div>';
   const qt=$("#qt"),inp=$("#in");
@@ -243,10 +258,12 @@ function render(){
 function proxima(){ if(i<Q.length-1){i++;render()} }
 function avancar(){
   const q=Q[i];
-  if(q.t==="radio"){ if(!A[q.k]){$("#er").textContent="Escolha uma opção para enviar a ficha.";return} return enviar()}
+  if(q.t==="radio"){ if(!A[q.k]){$("#er").textContent="Escolha uma opção.";return} return i===Q.length-1?enviar():proxima()}
   const inp=$("#in");let v=inp.value;
   if(q.ok&&!q.ok(v)){inp.classList.add("err");$("#er").textContent=q.err;inp.focus();return}
-  A[q.k]=v.trim();proxima();
+  A[q.k]=v.trim();
+  if(i===Q.length-1)return enviar();
+  proxima();
 }
 $("#voltar").onclick=()=>{if(i>0){i--;render()}};
 $("#iniciar").onclick=()=>{$("#intro").hidden=true;$("#quiz").hidden=false;i=0;render()};
@@ -254,7 +271,8 @@ $("#iniciar").onclick=()=>{$("#intro").hidden=true;$("#quiz").hidden=false;i=0;r
 function decide(){
   if(A.investimento==="nao_quero")return{r:"nao_avanca",m:"nao_quer_investir"};
   if(A.horas==="menos_6")return{r:"nao_avanca",m:"menos_de_6_horas"};
-  if(A.investimento==="sem_valor")return{r:"nao_agenda",m:"sem_valor_disponivel"};
+  if(A.quando==="pesquisando")return{r:"nao_agenda",m:"so_pesquisando"};
+  if(A.investimento==="vou_organizar")return{r:"avanca",m:"investimento_a_organizar"};
   return{r:"avanca",m:"ok"}}
 
 const REDUZ=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -275,13 +293,13 @@ async function enviar(){
   Object.keys(A).forEach(k=>fd.set(k,A[k]));
   fd.set("resultado_sugerido",d.r);fd.set("motivo_do_corte",d.m);
   fd.set("data_hora_local",agora.toLocaleString("pt-BR"));fd.set("pagina","selecao-parceiros");
-  fd.set("subject","Nova ficha: "+A.nome+" ("+d.r+")");
+  fd.set("subject","Nova ficha: "+A.nome+" ("+d.r+(d.m!=="ok"?", "+d.m:"")+") · origem: "+A.origem+(A.ref?" · ref: "+A.ref:""));
   if(CONFIG.accessKey)fd.set("access_key",CONFIG.accessKey);
   enviando=true;
   $("#quiz").hidden=true;$("#carrega").hidden=false;setPct(0);window.scrollTo({top:0,behavior:"smooth"});
   const envio=(async()=>{
     if($("#hp").value)return; // robô: finge sucesso
-    if(CONFIG.endpoint){const r=await fetch(CONFIG.endpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}});if(!r.ok)throw new Error("http "+r.status)}
+    if(CONFIG.endpoint){const r=await fetch(CONFIG.endpoint,{method:"POST",body:fd,headers:{Accept:"application/json"}});if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}console.warn("[envio] falhou",r.status,m);throw new Error("HTTP "+r.status+(m?": "+m:""))}}
     else console.log("[modo teste] ficha:",Object.fromEntries(fd));
   })();
   envio.catch(()=>{});
@@ -290,9 +308,10 @@ async function enviar(){
     await animaAte(100,REDUZ?100:500,90);await espera(REDUZ?100:550);
     $("#carrega").hidden=true;resultado(d,agora);
   }catch(x){
+    if(location.protocol==="file:")console.warn("[envio] página aberta direto do computador (file://): teste pelo endereço publicado");
     enviando=false;$("#carrega").hidden=true;$("#quiz").hidden=false;i=Q.length-1;render();
     const e2=$("#erroEnvio");e2.hidden=false;
-    e2.innerHTML="Não consegui enviar sua ficha. Suas respostas continuam aqui. Confira a conexão e toque em Enviar minha ficha de novo."+(CONFIG.whatsappNumero?' Se continuar falhando, <a href="'+esc(waLink(A.nome.split(/\s+/)[0]))+'">me chame no WhatsApp</a>.':"");
+    e2.innerHTML="Não consegui enviar sua ficha. Suas respostas continuam aqui. Confira a conexão e toque em Enviar minha ficha de novo."+(CONFIG.whatsappNumero?' Se continuar falhando, <a href="'+esc(waLink(A.nome.split(/\s+/)[0]))+'">me chame no WhatsApp</a>.':"")+'<br><small style="opacity:.6">Detalhe técnico: '+esc(location.protocol==="file:"?"arquivo aberto do computador":(x&&x.message)||"sem conexão")+'</small>';
   }
 }
 
@@ -300,6 +319,7 @@ function resultado(d,agora){
   const R=$("#res"),ok=d.r==="avanca";
   const M={menos_de_6_horas:["Hoje o tempo é o limite.","O plano precisa de pelo menos 6 horas por semana para funcionar. Quando sua rotina abrir espaço, volte e preencha a ficha de novo."],
     sem_valor_disponivel:["Ainda não é o momento.","Quando o investimento fizer sentido para a sua realidade, preencha a ficha de novo. A porta continua aberta."],
+    so_pesquisando:["Anotado: você ainda está pesquisando.","Sem problema. Quando decidir começar, é só preencher a ficha de novo. Enquanto isso, acompanhe meu Instagram para entender melhor como funciona."],
     nao_quer_investir:["Obrigado pela sinceridade.","Este modelo exige um investimento ao final, e é melhor saber isso agora. Se mudar de ideia, é só preencher a ficha de novo."]}[d.m]||[];
   const dt=agora.toLocaleDateString("pt-BR")+" às "+agora.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
   const pn=esc(A.nome.split(/\s+/)[0]);
@@ -307,7 +327,7 @@ function resultado(d,agora){
   const wa=CONFIG.whatsappNumero?'<p class="lead" style="margin-bottom:12px"><strong>Quer prioridade no atendimento?</strong> Toque no botão e me mande a mensagem que já vai pronta.</p><p><a class="btn pri" target="_blank" rel="noopener" href="'+esc(waLink(A.nome.split(/\s+/)[0]))+'">Chamar no WhatsApp</a></p>':"";
   R.innerHTML=
    '<div class="selo"><div class="emoji" aria-hidden="true">'+(ok?"🎉":"🌱")+'</div><h2 id="rt" tabindex="-1">'+(ok?"Ficha enviada, "+pn+".":esc(M[0]))+'</h2></div>'+
-   (ok?'<p class="lead">Fase 1 concluída. Vou te chamar no WhatsApp nos próximos dias para a Fase 2, uma conversa curta. Salve meu contato para reconhecer a mensagem.</p>'+wa+'<ol class="fases" style="margin-top:10px">'+fases(2)+'</ol>'+video
+   (ok?'<p class="lead">Fase 1 concluída. Vou te chamar no WhatsApp em até 24 horas para a Fase 2, uma conversa curta. Salve meu contato para reconhecer a mensagem.</p>'+wa+'<ol class="fases" style="margin-top:10px">'+fases(2)+'</ol>'+video
       :'<p class="lead">'+esc(M[1])+'</p>')+
    '';
   $("#quiz").hidden=true;R.hidden=false;R.classList.add("show");
