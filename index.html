@@ -193,10 +193,10 @@ $("#fasesIntro").innerHTML=fases(1);
 const maskTel=v=>{let d=v.replace(/\D/g,"").slice(0,11),o="";const c=d.length>10?7:6;
   if(d.length>0)o="("+d.slice(0,2);if(d.length>=3)o+=") "+d.slice(2,c);if(d.length>c)o+="-"+d.slice(c);return o};
 const Q=[
- {k:"motivo",t:"area",q:"Qual é o seu principal motivo para buscar uma segunda fonte de renda?",ok:v=>v.trim().length>=5,err:"Conte o seu motivo em uma frase, pelo menos."},
- {k:"valor_mensal",t:"num",q:"Qual valor mensal você gostaria de estar recebendo em 1 ano para valer a pena empreender?",ph:"3000",ok:v=>+v>0,err:"Digite só números. Exemplo: 3000"},
  {k:"horas",t:"radio",q:"Quantas horas por semana você pretende dedicar ao seu negócio?",o:[["menos_6","Menos de 6 horas"],["6_10","De 6 a 10 horas"],["10_15","De 10 a 15 horas"],["mais_15","Mais de 15 horas"]]},
  {k:"quando",t:"radio",q:"Quando você quer começar?",o:[["agora","Agora, assim que possível"],["30_dias","Nos próximos 30 dias"],["pesquisando","Ainda estou só pesquisando"]]},
+ {k:"motivo",t:"area",q:"Qual é o seu principal motivo para buscar uma segunda fonte de renda?",ok:v=>v.trim().length>=5,err:"Conte o seu motivo em uma frase, pelo menos."},
+ {k:"valor_mensal",t:"num",q:"Qual valor mensal você gostaria de estar recebendo em 1 ano para valer a pena empreender?",ph:"3000",ok:v=>+v>0,err:"Digite só números. Exemplo: 3000"},
  {k:"investimento",t:"radio",q:"Quanto você tem disponível hoje para investir no seu próprio negócio?",nota:["Caso você seja aprovado(a) neste processo, ao final será necessário um investimento. Estamos falando de negócios.","Considere só o dinheiro que sobra: sem cartão no limite, empréstimo ou o dinheiro das contas do mês."],
   o:[["mais_5mil","Acima de R$ 5 mil"],["2_5mil","Entre R$ 2 e 5 mil"],["ate_2mil","Até R$ 2 mil"],["vou_organizar","Ainda não tenho, mas me organizo se fizer sentido"],["nao_quero","Não quero investir"]]},
  {k:"tentou",t:"area",q:"O que você já tentou para ter uma renda extra, e o que aconteceu?",h:"Opcional. Se preferir, pule.",opc:true},
@@ -227,8 +227,10 @@ if(!A.origem){
 
 function render(){
   const q=Q[i],box=$("#q"),ultima=i===Q.length-1;
-  $("#barra").style.width=((i)/Q.length*100)+"%";
-  $("#cnt").textContent="Pergunta "+(i+1)+" de "+Q.length;
+  /* barra rápida no começo e mais lenta no fim; sem contador de perguntas */
+  const x=i/Q.length;
+  $("#barra").style.width=(8+92*(1-Math.pow(1-x,1.6))).toFixed(1)+"%";
+  $("#cnt").textContent="";
   $("#voltar").hidden=i===0;
   let h='<div class="pergunta entra"><h2 id="qt" tabindex="-1">'+esc(q.q)+'</h2>';
   if(q.h)h+='<p class="ajuda">'+esc(q.h)+'</p>';
