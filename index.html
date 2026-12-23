@@ -113,6 +113,23 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;color:#fff;paddin
 @media (prefers-reduced-motion:reduce){.etapas .gira{animation:none}.anel .pg{transition:none}.res.show .emoji,.pergunta.entra{animation:none}.bar i{transition:none}}
 @media (min-width:640px){body{padding-top:20px}.corpo{padding:20px 26px 22px}.topo{padding:10px 26px}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2127154864908079');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2127154864908079&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <main class="card">
@@ -214,6 +231,7 @@ let refHost="";try{refHost=document.referrer?new URL(document.referrer).hostname
 A.origem=limpa(P.get("origem")||P.get("utm_source"));
 A.ref=limpa(P.get("ref"));
 A.campanha=limpa(P.get("utm_campaign"));
+A.anuncio=limpa(P.get("utm_content"));
 A.referrer=refHost;
 if(!A.origem){
   if(A.ref)A.origem="indicacao";
@@ -295,7 +313,7 @@ async function enviar(){
   Object.keys(A).forEach(k=>fd.set(k,A[k]));
   fd.set("resultado_sugerido",d.r);fd.set("motivo_do_corte",d.m);
   fd.set("data_hora_local",agora.toLocaleString("pt-BR"));fd.set("pagina","selecao-parceiros");
-  fd.set("subject","Nova ficha: "+A.nome+" ("+d.r+(d.m!=="ok"?", "+d.m:"")+") · origem: "+A.origem+(A.ref?" · ref: "+A.ref:""));
+  fd.set("subject","Nova ficha: "+A.nome+" ("+d.r+(d.m!=="ok"?", "+d.m:"")+") · origem: "+A.origem+(A.campanha?" · campanha: "+A.campanha:"")+(A.anuncio?" · anúncio: "+A.anuncio:"")+(A.ref?" · ref: "+A.ref:""));
   if(CONFIG.accessKey)fd.set("access_key",CONFIG.accessKey);
   enviando=true;
   $("#quiz").hidden=true;$("#carrega").hidden=false;setPct(0);window.scrollTo({top:0,behavior:"smooth"});
@@ -307,6 +325,7 @@ async function enviar(){
   envio.catch(()=>{});
   try{
     await Promise.all([envio,animaAte(90,REDUZ?900:3800,0)]);
+    if(!$("#hp").value&&window.fbq)try{fbq("track","Lead",{content_name:A.anuncio||A.origem})}catch(e){}
     await animaAte(100,REDUZ?100:500,90);await espera(REDUZ?100:550);
     $("#carrega").hidden=true;resultado(d,agora);
   }catch(x){
