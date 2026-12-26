@@ -210,7 +210,7 @@ $("#fasesIntro").innerHTML=fases(1);
 const maskTel=v=>{let d=v.replace(/\D/g,"").slice(0,11),o="";const c=d.length>10?7:6;
   if(d.length>0)o="("+d.slice(0,2);if(d.length>=3)o+=") "+d.slice(2,c);if(d.length>c)o+="-"+d.slice(c);return o};
 const Q=[
- {k:"horas",t:"radio",q:"Quantas horas por semana você pretende dedicar ao seu negócio?",o:[["menos_6","Menos de 6 horas"],["6_10","De 6 a 10 horas"],["10_15","De 10 a 15 horas"],["mais_15","Mais de 15 horas"]]},
+ {k:"horas",t:"radio",q:"Quanto tempo por dia você consegue reservar para o seu negócio?",o:[["menos_1h_dia","Menos de 1 hora por dia"],["1h_dia","Cerca de 1 hora por dia"],["1_2h_dia","De 1 a 2 horas por dia"],["mais_2h_dia","Mais de 2 horas por dia"]]},
  {k:"quando",t:"radio",q:"Quando você quer começar?",o:[["agora","Agora, assim que possível"],["30_dias","Nos próximos 30 dias"],["pesquisando","Ainda estou só pesquisando"]]},
  {k:"motivo",t:"area",q:"Qual é o seu principal motivo para buscar uma segunda fonte de renda?",ok:v=>v.trim().length>=5,err:"Conte o seu motivo em uma frase, pelo menos."},
  {k:"valor_mensal",t:"num",q:"Qual valor mensal você gostaria de estar recebendo em 1 ano para valer a pena empreender?",ph:"3000",ok:v=>+v>0,err:"Digite só números. Exemplo: 3000"},
@@ -290,7 +290,7 @@ $("#iniciar").onclick=()=>{$("#intro").hidden=true;$("#quiz").hidden=false;i=0;r
 
 function decide(){
   if(A.investimento==="nao_quero")return{r:"nao_avanca",m:"nao_quer_investir"};
-  if(A.horas==="menos_6")return{r:"nao_avanca",m:"menos_de_6_horas"};
+  if(A.horas==="menos_1h_dia")return{r:"nao_avanca",m:"menos_de_1_hora_por_dia"};
   if(A.quando==="pesquisando")return{r:"nao_agenda",m:"so_pesquisando"};
   if(A.investimento==="vou_organizar")return{r:"avanca",m:"investimento_a_organizar"};
   return{r:"avanca",m:"ok"}}
@@ -338,7 +338,7 @@ async function enviar(){
 
 function resultado(d,agora){
   const R=$("#res"),ok=d.r==="avanca";
-  const M={menos_de_6_horas:["Hoje o tempo é o limite.","O plano precisa de pelo menos 6 horas por semana para funcionar. Quando sua rotina abrir espaço, volte e preencha a ficha de novo."],
+  const M={menos_de_1_hora_por_dia:["Hoje o tempo é o limite.","O plano precisa de pelo menos 1 hora por dia para funcionar. Quando sua rotina abrir espaço, volte e preencha a ficha de novo."],
     sem_valor_disponivel:["Ainda não é o momento.","Quando o investimento fizer sentido para a sua realidade, preencha a ficha de novo. A porta continua aberta."],
     so_pesquisando:["Anotado: você ainda está pesquisando.","Sem problema. Quando decidir começar, é só preencher a ficha de novo. Enquanto isso, acompanhe meu Instagram para entender melhor como funciona."],
     nao_quer_investir:["Obrigado pela sinceridade.","Este modelo exige um investimento ao final, e é melhor saber isso agora. Se mudar de ideia, é só preencher a ficha de novo."]}[d.m]||[];
