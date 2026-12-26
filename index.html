@@ -325,7 +325,7 @@ async function enviar(){
   envio.catch(()=>{});
   try{
     await Promise.all([envio,animaAte(90,REDUZ?900:3800,0)]);
-    if(!$("#hp").value&&window.fbq)try{fbq("track","Lead",{content_name:A.anuncio||A.origem})}catch(e){}
+    if(!$("#hp").value&&window.fbq)try{fbq("track","Lead",{content_name:A.anuncio||A.origem});if(d.r==="avanca")fbq("trackCustom","FichaAprovada",{content_name:A.anuncio||A.origem,motivo:d.m})}catch(e){}
     await animaAte(100,REDUZ?100:500,90);await espera(REDUZ?100:550);
     $("#carrega").hidden=true;resultado(d,agora);
   }catch(x){
